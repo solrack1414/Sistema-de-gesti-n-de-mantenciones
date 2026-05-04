@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../css/styles.css">
+  <title>Búsqueda de Mantenciones</title>
+</head>
+<body>
+
+<header class="topbar">
+
+  <div class="topbar-left">
+    <h1>vacFree</h1>
+    <p>Sistema de Gestión de Mantenciones Industriales</p>
+  </div>
+
+  <div class="topbar-right">
+    <img src="../assets/logo.png" alt="vacFree Logo" class="logo">
+    <button onclick="window.location.href='dashboard.html'">
+      Volver al menú
+    </button>
+  </div>
+
+</header>
+
+<h1>Búsqueda de Mantenciones</h1>
+
+<label>Máquina:</label>
+<input type="text" id="maquina" placeholder="Ej: Miraflex S">
+
+<label>Fecha:</label>
+<input type="date" id="fecha">
+
+<label>Palabra clave:</label>
+<input type="text" id="palabra" placeholder="Ej: rodamiento, correa">
+
+<button onclick="buscar()">Buscar</button>
+<button onclick="limpiar()">Limpiar</button>
+
+<hr>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Máquina</th>
+      <th>Área</th>
+      <th>Tipo</th>
+      <th>Problema</th>
+      <th>Solución</th>
+      <th>Fecha</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+  <tbody id="tablaResultados"></tbody>
+</table>
+
+<script src="../js/alerts.js"></script>
+<script src="../js/busqueda.js"></script>
+
+<script src="../js/auth.js"></script>
+<script>
+  validarSesion();
+  validarRol(['Administrador', 'Técnico']);
+</script>
+
+</body>
+</html>

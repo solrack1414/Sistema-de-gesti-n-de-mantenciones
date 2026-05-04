@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Validación de Mantenciones - vacFree</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <h1>vacFree</h1>
+    <p>Sistema de Gestión de Mantenciones Industriales</p>
+  </div>
+
+  <button onclick="window.location.href='dashboard.html'">Volver al menú</button>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>Validación Supervisor</h2>
+    <button onclick="cargarPendientes()">Actualizar</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Máquina</th>
+          <th>Área</th>
+          <th>Tipo</th>
+          <th>Problema</th>
+          <th>Solución</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaValidacion"></tbody>
+    </table>
+  </section>
+</main>
+
+<!-- Modal Validación -->
+<div id="modalValidacion" class="modal oculto">
+  <div class="modal-contenido">
+    <h2 id="modalTitulo">Validar Mantención</h2>
+
+    <input type="hidden" id="mantencionId">
+    <input type="hidden" id="accionValidacion">
+
+    <label>Inocuidad</label>
+    <select id="inocuidad">
+      <option value="">Seleccione una opción</option>
+      <option value="Cumple">Cumple</option>
+      <option value="No cumple">No cumple</option>
+    </select>
+
+    <label>Observación de inocuidad</label>
+    <textarea id="observacionInocuidad" placeholder="Ingrese observación si corresponde"></textarea>
+
+    <div id="grupoMotivoRechazo" class="oculto">
+      <label>Motivo de rechazo</label>
+      <textarea id="motivoRechazo" placeholder="Explique el motivo del rechazo"></textarea>
+    </div>
+
+    <label>Contraseña supervisor</label>
+    <input type="password" id="passwordValidacion" placeholder="Ingrese contraseña">
+
+    <div class="modal-acciones">
+      <button onclick="confirmarValidacion()">Confirmar</button>
+      <button class="btn-secundario" onclick="cerrarModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/alerts.js"></script>
+<script src="../js/validacion.js"></script>
+<script src="../js/auth.js"></script>
+<script>
+  validarSesion();
+  validarRol(['Administrador', 'Supervisor']);
+</script>
+
+</body>
+</html>

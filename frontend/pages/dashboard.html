@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../css/styles.css">
+  <title>Menú Principal</title>
+</head>
+<body onload="cargarDashboard()">
+
+<header class="topbar">
+
+  <div class="topbar-left">
+    <h1>vacFree</h1>
+    <p>Sistema de Gestión de Mantenciones Industriales</p>
+  </div>
+
+  <div class="topbar-right">
+    <img src="../assets/logo.png" alt="vacFree Logo" class="logo">
+   
+  </div>
+
+</header>
+
+<h1>Menú Principal</h1>
+
+<p id="bienvenida"></p>
+
+<hr>
+
+<div id="menu"></div>
+
+<hr>
+
+<button onclick="cerrarSesion()">Cerrar sesión</button>
+
+<script src="../js/auth.js"></script>
+<script>
+  function cargarDashboard() {
+    validarSesion();
+
+    const usuario = JSON.parse(localStorage.getItem('usuarioActivo'));
+    document.getElementById('bienvenida').textContent =
+      `Bienvenido: ${usuario.usuario} | Rol: ${usuario.rol}`;
+
+    cargarMenu(usuario.rol);
+  }
+
+  function cargarMenu(rol) {
+    const menu = document.getElementById('menu');
+
+    let opciones = '';
+
+    if (rol === 'Administrador') {
+      opciones = `
+        <button onclick="ir('maquinas.html')">Gestión de Máquinas</button>
+        <button onclick="ir('mantencion-correctiva.html')">Registrar Mantención Correctiva</button>
+        <button onclick="ir('mantencion-preventiva.html')">Registrar Mantención Preventiva</button>
+        <button onclick="ir('historial.html')">Historial de Mantenciones</button>
+        <button onclick="ir('busqueda.html')">Búsqueda de Mantenciones</button>
+        <button onclick="ir('validacion.html')">Validación Supervisor</button>
+        <button onclick="ir('reportes.html')">Reportes Diarios</button>
+      `;
+    }
+
+    if (rol === 'Técnico') {
+      opciones = `
+        <button onclick="ir('mantencion-correctiva.html')">Registrar Mantención Correctiva</button>
+        <button onclick="ir('mantencion-preventiva.html')">Registrar Mantención Preventiva</button>
+        <button onclick="ir('historial.html')">Historial de Mantenciones</button>
+        <button onclick="ir('busqueda.html')">Búsqueda de Mantenciones</button>
+        <button onclick="ir('reportes.html')">Reportes Diarios</button>
+      `;
+    }
+
+    if (rol === 'Supervisor') {
+      opciones = `
+        <button onclick="ir('validacion.html')">Validación Supervisor</button>
+      `;
+    }
+
+    if (rol === 'Calidad') {
+      opciones = `
+        <button onclick="ir('historial.html')">Historial de Mantenciones</button>
+      `;
+    }
+
+    menu.innerHTML = opciones;
+  }
+
+  function ir(pagina) {
+    window.location.href = pagina;
+  }
+</script>
+
+</body>
+</html>

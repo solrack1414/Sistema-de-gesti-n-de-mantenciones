@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mantención Correctiva - vacFree</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+
+  <div class="topbar-left">
+    <h1>vacFree</h1>
+    <p>Sistema de Gestión de Mantenciones Industriales</p>
+  </div>
+
+  <div class="topbar-right">
+    <img src="../assets/logo.png" alt="vacFree Logo" class="logo">
+    <button onclick="window.location.href='dashboard.html'">
+      Volver al menú
+    </button>
+  </div>
+
+</header>
+
+
+<main class="container">
+
+  <section class="card">
+    <h2>Registrar Mantención Correctiva</h2>
+
+    <label>Máquina</label>
+    <select id="maquina"></select>
+
+    <label>Problema detectado</label>
+    <input type="text" id="problema" placeholder="Ej: Ruido en rodamiento">
+
+    <label>Solución aplicada</label>
+    <input type="text" id="solucion" placeholder="Ej: Se reemplaza rodamiento dañado">
+
+    <button onclick="guardar()">Guardar mantención</button>
+  </section>
+
+</main>
+
+<script src="../js/alerts.js"></script>
+<script src="../js/mantencion.js"></script>
+<script src="../js/auth.js"></script>
+<script>
+  validarSesion();
+  validarRol(['Administrador', 'Técnico']);
+</script>
+
+</body>
+</html>

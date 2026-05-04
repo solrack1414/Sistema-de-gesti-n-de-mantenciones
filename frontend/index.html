@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../css/styles.css">
+  <title>Login - Sistema Mantenciones</title>
+</head>
+<body>
+
+<header class="topbar">
+
+  <div class="topbar-left">
+    <h1>vacFree</h1>
+    <p>Sistema de Gestión de Mantenciones Industriales</p>
+  </div>
+
+  <div class="topbar-right">
+    <img src="assets/logo.png" alt="vacFree Logo" class="logo">
+  
+  </div>
+
+</header>
+
+<h1>Sistema de Gestión de Mantenciones</h1>
+<h2>Iniciar sesión</h2>
+
+<label>Usuario:</label>
+<input type="text" id="usuario">
+
+<label>Contraseña:</label>
+<input type="password" id="password">
+
+<button onclick="login()">Ingresar</button>
+
+<p id="mensaje"></p>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
