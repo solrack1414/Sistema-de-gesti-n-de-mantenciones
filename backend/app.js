@@ -4,6 +4,7 @@ const path = require('path');
 const maquinasRoutes = require('./routes/maquinas.routes');
 const mantencionesRoutes = require('./routes/mantenciones.routes');
 const preventivasRoutes = require('./routes/preventivas.routes');
+const usuariosRoutes = require('./routes/usuarios.routes');
 
 const app = express();
 
@@ -19,5 +20,6 @@ app.get('/', (req, res) => {
 app.use('/api/maquinas', maquinasRoutes);
 app.use('/api/mantenciones', mantencionesRoutes);
 app.use('/api/preventivas', preventivasRoutes);
+app.use('/api/usuarios', usuariosRoutes);
 
 module.exports = app;

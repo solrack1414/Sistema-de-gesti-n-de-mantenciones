@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <title>Menú Principal - vacFree</title>
   <link rel="stylesheet" href="../css/styles.css">
-  <title>Menú Principal</title>
 </head>
+
 <body onload="cargarDashboard()">
 
 <header class="topbar">
@@ -16,31 +17,40 @@
 
   <div class="topbar-right">
     <img src="../assets/logo.png" alt="vacFree Logo" class="logo">
-   
   </div>
 
 </header>
 
-<h1>Menú Principal</h1>
+<main class="container">
 
-<p id="bienvenida"></p>
+  <section class="card">
 
-<hr>
+    <h2>Menú Principal</h2>
 
-<div id="menu"></div>
+    <p id="bienvenida" class="bienvenida"></p>
 
-<hr>
+    <div id="menu" class="dashboard-grid"></div>
 
-<button onclick="cerrarSesion()">Cerrar sesión</button>
+    <div class="dashboard-actions">
+      <button class="btn-danger" onclick="cerrarSesion()">
+        Cerrar sesión
+      </button>
+    </div>
+
+  </section>
+
+</main>
 
 <script src="../js/auth.js"></script>
+
 <script>
   function cargarDashboard() {
     validarSesion();
 
     const usuario = JSON.parse(localStorage.getItem('usuarioActivo'));
+
     document.getElementById('bienvenida').textContent =
-      `Bienvenido: ${usuario.usuario} | Rol: ${usuario.rol}`;
+      `Usuario activo: ${usuario.nombre} | Rol: ${usuario.rol}`;
 
     cargarMenu(usuario.rol);
   }
@@ -52,35 +62,77 @@
 
     if (rol === 'Administrador') {
       opciones = `
-        <button onclick="ir('maquinas.html')">Gestión de Máquinas</button>
-        <button onclick="ir('mantencion-correctiva.html')">Registrar Mantención Correctiva</button>
-        <button onclick="ir('mantencion-preventiva.html')">Registrar Mantención Preventiva</button>
-        <button onclick="ir('historial.html')">Historial de Mantenciones</button>
-        <button onclick="ir('busqueda.html')">Búsqueda de Mantenciones</button>
-        <button onclick="ir('validacion.html')">Validación Supervisor</button>
-        <button onclick="ir('reportes.html')">Reportes Diarios</button>
+        <button onclick="ir('maquinas.html')">
+          Gestión de Máquinas
+        </button>
+
+        <button onclick="ir('usuarios.html')">
+          Administración de Usuarios
+        </button>
+
+        <button onclick="ir('mantencion-correctiva.html')">
+          Registrar Mantención Correctiva
+        </button>
+
+        <button onclick="ir('mantencion-preventiva.html')">
+          Registrar Mantención Preventiva
+        </button>
+
+        <button onclick="ir('historial.html')">
+          Historial de Mantenciones
+        </button>
+
+        <button onclick="ir('busqueda.html')">
+          Búsqueda de Mantenciones
+        </button>
+
+        <button onclick="ir('validacion.html')">
+          Validación Supervisor
+        </button>
+
+        <button onclick="ir('reportes.html')">
+          Reportes Diarios
+        </button>
       `;
     }
 
     if (rol === 'Técnico') {
       opciones = `
-        <button onclick="ir('mantencion-correctiva.html')">Registrar Mantención Correctiva</button>
-        <button onclick="ir('mantencion-preventiva.html')">Registrar Mantención Preventiva</button>
-        <button onclick="ir('historial.html')">Historial de Mantenciones</button>
-        <button onclick="ir('busqueda.html')">Búsqueda de Mantenciones</button>
-        <button onclick="ir('reportes.html')">Reportes Diarios</button>
+        <button onclick="ir('mantencion-correctiva.html')">
+          Registrar Mantención Correctiva
+        </button>
+
+        <button onclick="ir('mantencion-preventiva.html')">
+          Registrar Mantención Preventiva
+        </button>
+
+        <button onclick="ir('historial.html')">
+          Historial de Mantenciones
+        </button>
+
+        <button onclick="ir('busqueda.html')">
+          Búsqueda de Mantenciones
+        </button>
+
+        <button onclick="ir('reportes.html')">
+          Reportes Diarios
+        </button>
       `;
     }
 
     if (rol === 'Supervisor') {
       opciones = `
-        <button onclick="ir('validacion.html')">Validación Supervisor</button>
+        <button onclick="ir('validacion.html')">
+          Validación Supervisor
+        </button>
       `;
     }
 
     if (rol === 'Calidad') {
       opciones = `
-        <button onclick="ir('historial.html')">Historial de Mantenciones</button>
+        <button onclick="ir('historial.html')">
+          Historial de Mantenciones
+        </button>
       `;
     }
 

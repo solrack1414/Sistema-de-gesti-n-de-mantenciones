@@ -2,13 +2,12 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <title>Historial de Mantenciones - vacFree</title>
   <link rel="stylesheet" href="../css/styles.css">
-  <title>Historial de Mantenciones</title>
 </head>
 <body>
 
 <header class="topbar">
-
   <div class="topbar-left">
     <h1>vacFree</h1>
     <p>Sistema de Gestión de Mantenciones Industriales</p>
@@ -16,36 +15,49 @@
 
   <div class="topbar-right">
     <img src="../assets/logo.png" alt="vacFree Logo" class="logo">
-    <button onclick="window.location.href='dashboard.html'">
-      Volver al menú
-    </button>
+    <button onclick="window.location.href='dashboard.html'">Volver al menú</button>
   </div>
-
 </header>
 
+<main class="container">
 
-<h1>Historial de Mantenciones</h1>
+  <section class="card">
+    <h2>Historial de Mantenciones</h2>
+    <p>
+      Consulta de registros históricos con trazabilidad, validación del supervisor
+      y cumplimiento de inocuidad.
+    </p>
 
-<button onclick="cargarHistorial()">Actualizar historial</button>
+    <button onclick="cargarHistorial()">Actualizar historial</button>
+  </section>
 
-<table border="1">
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Máquina</th>
-      <th>Área</th>
-      <th>Tipo</th>
-      <th>Problema</th>
-      <th>Solución</th>
-      <th>Fecha</th>
-      <th>Estado</th>
-    </tr>
-  </thead>
-  <tbody id="tablaHistorial"></tbody>
-</table>
+  <section class="card">
+    <h2>Registros</h2>
 
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Máquina</th>
+          <th>Área</th>
+          <th>Tipo</th>
+          <th>Problema</th>
+          <th>Solución</th>
+          <th>Estado</th>
+          <th>Inocuidad</th>
+          <th>Observación inocuidad</th>
+          <th>Validado por</th>
+          <th>Fecha validación</th>
+        </tr>
+      </thead>
+      <tbody id="tablaHistorial"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<script src="../js/alerts.js"></script>
 <script src="../js/historial.js"></script>
-
 <script src="../js/auth.js"></script>
 <script>
   validarSesion();

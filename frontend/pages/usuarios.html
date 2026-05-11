@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Administración de Usuarios - vacFree</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <h1>vacFree</h1>
+    <p>Sistema de Gestión de Mantenciones Industriales</p>
+  </div>
+
+  <button onclick="window.location.href='dashboard.html'">Volver al menú</button>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2>Crear usuario</h2>
+
+    <label>Nombre completo</label>
+    <input type="text" id="nombre" placeholder="Ej: Juan Pérez">
+
+    <label>Usuario</label>
+    <input type="text" id="usuario" placeholder="Ej: jperez">
+
+    <label>Contraseña</label>
+    <input type="password" id="password" placeholder="Contraseña">
+
+    <label>Rol</label>
+    <select id="rol">
+      <option value="">Seleccione rol</option>
+      <option value="Administrador">Administrador</option>
+      <option value="Técnico">Técnico</option>
+      <option value="Supervisor">Supervisor</option>
+      <option value="Calidad">Calidad</option>
+    </select>
+
+    <button onclick="crearUsuario()">Crear usuario</button>
+  </section>
+
+  <section class="card">
+    <h2>Usuarios registrados</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Usuario</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaUsuarios"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<script src="../js/alerts.js"></script>
+<script src="../js/usuarios.js"></script>
+<script src="../js/auth.js"></script>
+<script>
+  validarSesion();
+  validarRol(['Administrador']);
+</script>
+
+</body>
+</html>

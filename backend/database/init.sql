@@ -1,14 +1,16 @@
 CREATE TABLE IF NOT EXISTS usuarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nombre TEXT,
-    correo TEXT UNIQUE,
-    password TEXT,
-    rol TEXT
+    nombre TEXT NOT NULL,
+    usuario TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL,
+    rol TEXT NOT NULL,
+    estado TEXT DEFAULT 'Activo'
 );
 
 CREATE TABLE IF NOT EXISTS maquinas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL,
+   
     area TEXT NOT NULL,
     estado TEXT NOT NULL DEFAULT 'Habilitada'
 );

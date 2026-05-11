@@ -1,25 +1,26 @@
-const usuarios = [
-  { usuario: 'admin', password: '1234', rol: 'Administrador' },
-  { usuario: 'tecnico', password: '1234', rol: 'Técnico' },
-  { usuario: 'supervisor', password: '1234', rol: 'Supervisor' },
-  { usuario: 'calidad', password: '1234', rol: 'Calidad' }
-];
+const API_LOGIN = 'http://localhost:3000/api/usuarios/login';
 
-function login() {
+async function login() {
   const usuario = document.getElementById('usuario').value;
   const password = document.getElementById('password').value;
   const mensaje = document.getElementById('mensaje');
 
-  const encontrado = usuarios.find(
-    u => u.usuario === usuario && u.password === password
-  );
+  const res = await fetch(API_LOGIN, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ usuario, password })
+  });
 
-  if (!encontrado) {
-    mensaje.textContent = 'Usuario o contraseña incorrectos';
+  const data = await res.json();
+
+  if (!res.ok) {
+    mensaje.textContent = data.error;
     return;
   }
 
-  localStorage.setItem('usuarioActivo', JSON.stringify(encontrado));
+  localStorage.setItem('usuarioActivo', JSON.stringify(data));
   window.location.href = 'pages/dashboard.html';
 }
 

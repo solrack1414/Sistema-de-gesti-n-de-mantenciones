@@ -241,3 +241,36 @@ tr:nth-child(even) {
 .btn-danger:hover {
   background: #991b1b;
 }
+
+.bienvenida {
+  font-weight: bold;
+  color: #0f3d5e;
+  background: #e0f2fe;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.dashboard-actions {
+  margin-top: 24px;
+}
+
+td .badge {
+  display: inline-block;
+  min-width: 90px;
+  text-align: center;
+}
+
+table {
+  font-size: 14px;
+}
+
+.card p {
+  color: #475569;
+}
